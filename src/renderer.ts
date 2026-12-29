@@ -436,8 +436,8 @@ function renderRootLabel(
   const fullName = formatPersonName(node, nameOpts);
 
   const lines: Array<{ text: string; size: number; weight: number; opacity?: number }> = [];
-  const baseFont = Math.max(8, Math.min(18, radius * 0.21));
-  const subFont = Math.max(6.5, Math.min(12.5, radius * 0.14));
+  const baseFont = Math.max(9, Math.min(30, radius * 0.2));
+  const subFont = Math.max(7.5, Math.min(18, radius * 0.125));
 
   if (given && surname && fullName.length * baseFont * CHAR_WIDTH_FACTOR > maxWidth) {
     const first = config.givenFirst ? given : surname;
@@ -526,14 +526,15 @@ function renderCurvedLabel(
 
   const lifespan = config.showDates ? formatLifespan(data) : '';
   const showTwoLines = Boolean(lifespan) && radialLen >= 28;
-  const nameSize = Math.max(5.5, Math.min(13.5, radialLen * (showTwoLines ? 0.27 : 0.36)));
-  const dateSize = Math.max(4.8, Math.min(10, nameSize * 0.78));
-  const usableArc = Math.max(0, arcLen - 8);
+  const nameSize = Math.max(6, Math.min(24, radialLen * (showTwoLines ? 0.24 : 0.32)));
+  const dateSize = Math.max(5, Math.min(16, nameSize * 0.72));
+  const usableArc = Math.max(0, arcLen - 10);
 
   const nameText = truncateToWidth(formatPersonName(data, nameOpts), nameSize, usableArc);
   if (!nameText) return;
 
-  const nameRadius = showTwoLines ? midR + (reverse ? -radialLen * 0.17 : radialLen * 0.17) : midR;
+  const lineOffset = Math.min(radialLen * 0.2, (nameSize + dateSize) * 0.42);
+  const nameRadius = showTwoLines ? midR + (reverse ? -lineOffset : lineOffset) : midR;
   const namePathId = `${pathIdBase}-n`;
   defs.append(
     el('path', { id: namePathId, d: describeArcPath(nameRadius, node.x0, node.x1, reverse) }),
@@ -555,8 +556,8 @@ function renderCurvedLabel(
   container.append(textEl);
 
   if (showTwoLines) {
-    const dateRadius = midR + (reverse ? radialLen * 0.19 : -radialLen * 0.19);
-    const dateArc = Math.max(0, dateRadius * (node.x1 - node.x0) - 8);
+    const dateRadius = midR + (reverse ? lineOffset : -lineOffset);
+    const dateArc = Math.max(0, dateRadius * (node.x1 - node.x0) - 10);
     const dateText = truncateToWidth(lifespan, dateSize, dateArc);
     if (dateText) {
       const datePathId = `${pathIdBase}-d`;
