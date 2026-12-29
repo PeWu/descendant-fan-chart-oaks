@@ -1,0 +1,139 @@
+/* Descendant Fan Chart — OAKS v1 Plugin Styles */
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--oaks-canvas, #f8fafc);
+  color: var(--oaks-text, #0f172a);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 13px;
+}
+
+.dfc-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--oaks-canvas, #f8fafc);
+}
+
+.dfc-svg {
+  display: block;
+}
+
+.dfc-wedge {
+  cursor: pointer;
+  transition: filter 0.1s ease;
+}
+
+.dfc-wedge:hover {
+  filter: brightness(0.92);
+}
+
+[data-theme='dark'] .dfc-wedge:hover {
+  filter: brightness(1.16);
+}
+
+.dfc-wedge:focus,
+.dfc-wedge:focus-visible {
+  outline: none;
+}
+
+.dfc-selection-halo {
+  stroke: var(--oaks-selection-soft, rgba(15, 23, 42, 0.24));
+  fill: none;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .dfc-selection-halo {
+  stroke: var(--oaks-selection-soft, rgba(248, 250, 252, 0.3));
+}
+
+.dfc-selection-ring {
+  stroke: var(--oaks-selection, #0f172a);
+  fill: none;
+  pointer-events: none;
+}
+
+[data-theme='dark'] .dfc-selection-ring {
+  stroke: var(--oaks-selection, #f8fafc);
+}
+
+.dfc-focus-ring {
+  stroke: var(--oaks-accent, #2563eb);
+  fill: none;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.dfc-tooltip {
+  position: fixed;
+  z-index: 40;
+  pointer-events: none;
+  max-width: 240px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--oaks-surface, rgba(255, 255, 255, 0.96));
+  color: var(--oaks-text, #0f172a);
+  border: 1px solid var(--oaks-border, rgba(15, 23, 42, 0.14));
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+[data-theme='dark'] .dfc-tooltip {
+  background: var(--oaks-surface, rgba(15, 23, 42, 0.96));
+  color: var(--oaks-text, #f8fafc);
+  border-color: var(--oaks-border, rgba(248, 250, 252, 0.18));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.dfc-tooltip-name {
+  font-weight: 600;
+}
+
+.dfc-tooltip-meta {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--oaks-text-muted, #475569);
+}
+
+[data-theme='dark'] .dfc-tooltip-meta {
+  color: var(--oaks-text-muted, #cbd5e1);
+}
+
+.dfc-tooltip-tag {
+  margin-top: 3px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--oaks-accent, #2563eb);
+}
+
+/* Reserve room for bottom-right zoom controls, gaps, and both insets. */
+.dfc-viewport ~ .oaks-selection-pill {
+  box-sizing: border-box;
+  max-width: min(360px, calc(100% - 200px));
+}
+
+@media (max-width: 520px) {
+  .dfc-viewport ~ .oaks-selection-pill {
+    bottom: 76px;
+    max-width: calc(100% - 28px);
+    flex-wrap: wrap;
+  }
+}

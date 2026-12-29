@@ -1,0 +1,20 @@
+{
+  "id": "descendant-fan-chart-oaks",
+  "title": "Descendant Fan Chart",
+  "description": "Multi-generation descendant fan chart inspired by Gramps, with 90°–360° fan forms, subtree-weighted arcs, generation and branch color schemes, duplicate-descendant highlighting, hover tooltips for narrow wedges, and SVG, PNG, and print exports.",
+  "locales": {
+    "pl": {
+      "title": "Wykres wachlarzowy potomków",
+      "description": "Wielopokoleniowy wykres wachlarzowy potomków inspirowany programem Gramps: kąty 90°–360°, proporcjonalne łuki gałęzi, schematy kolorów według pokoleń i linii, wyróżnianie powtarzających się potomków, podpowiedzi dla wąskich wycinków oraz eksport do SVG, PNG i druku."
+    }
+  },
+  "author": "Przemek Wiech (inspired by Gramps Descendant Fan Chart)",
+  "homepageUrl": "https://github.com/PeWu/descendant-fan-chart-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getDescendants", "getPeople"],
+    "requiresCompleteDataset": false
+  }
+}
