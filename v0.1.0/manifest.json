@@ -1,0 +1,45 @@
+{
+  "id": "descendant-fan-chart-oaks",
+  "title": "Descendant Fan Chart",
+  "description": "Multi-generation descendant fan chart inspired by Gramps, with 90°–360° fan forms, subtree-weighted arcs, generation and branch color schemes, duplicate-descendant highlighting, hover tooltips for narrow wedges, and SVG, PNG, and print exports.",
+  "locales": {
+    "pl": {
+      "title": "Wykres wachlarzowy potomków",
+      "description": "Wielopokoleniowy wykres wachlarzowy potomków inspirowany programem Gramps: kąty 90°–360°, proporcjonalne łuki gałęzi, schematy kolorów według pokoleń i linii, wyróżnianie powtarzających się potomków, podpowiedzi dla wąskich wycinków oraz eksport do SVG, PNG i druku.",
+      "readme": "Wielopokoleniowy wykres wachlarzowy potomków inspirowany widokiem Descendant Fan Chart z programu [Gramps](https://gramps-project.org/) (licencja GPL-2.0-or-later), rozchodzący się koncentrycznymi pierścieniami od osoby głównej.\n\n### Najważniejsze funkcje\n\n- **Proporcjonalne pierścienie potomków:** Wyświetla od 2 do 20 pokoleń w układach **90°**, **180°**, **270°** lub **360°** z możliwością obrotu i automatycznym przycinaniem pustych zewnętrznych pierścieni.\n- **Czytelność dużych drzew:** Automatycznie dobiera etykiety łukowe lub promieniowe, ukrywa napisy na bardzo wąskich wycinkach dla płynnego działania przy setkach i tysiącach potomków oraz wyświetla podpowiedzi po najechaniu z numerem pokolenia i liczbą potomków w gałęzi.\n- **Siedem schematów kolorów:** Gradient pokoleń, gałąź rodzinna, płeć, nazwisko, rok urodzenia, długość życia oraz monochromatyczny — z automatycznym kontrastem tekstu w trybie jasnym i ciemnym.\n- **Kontynuacje i ubytek przodków:** Opcjonalne cienkie znaczniki na krawędzi wycinków oznaczają rodziców posiadających dzieci (w tym gałęzie sięgające poza wybrany limit pokoleń), a powtarzający się potomkowie ze spokrewnionych linii są wyróżniani bez ponownego rozwijania ich poddrzew.\n- **Podsumowanie i eksport:** Opcjonalna łączna liczba unikalnych potomków w środkowym kole oraz samodzielny eksport do **SVG**, **PNG** i drukowalnego HTML."
+    }
+  },
+  "author": "Przemek Wiech (inspired by Gramps Descendant Fan Chart)",
+  "homepageUrl": "https://github.com/PeWu/descendant-fan-chart-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": [
+    "simple"
+  ],
+  "capabilities": {
+    "queries": [
+      "getDescendants",
+      "getPeople"
+    ],
+    "requiresCompleteDataset": false
+  },
+  "version": "0.1.0",
+  "license": "MIT",
+  "repositoryUrl": "https://github.com/PeWu/descendant-fan-chart-oaks",
+  "readme": "Multi-generation descendant fan chart inspired by the [Gramps](https://gramps-project.org/) Descendant Fan Chart (GPL-2.0-or-later license), radiating outward from the root person in concentric rings sized by branch.\n\n### Highlights\n\n- **Proportional descendant rings:** Displays 2–20 generations in **90°**, **180°**, **270°**, or **360°** layouts with optional rotation and automatic trimming of empty outer rings.\n- **Large-tree readability:** Automatically switches between curved and radial labels, hides text on tiny outer slivers to keep rendering smooth across hundreds or thousands of descendants, and shows hover tooltips with generation and subtree counts.\n- **Seven color schemes:** Generation gradient, family branch, sex, surname, birth year, lifespan, and monochrome — with automatic text contrast in light and dark themes.\n- **Continuations and pedigree collapse:** Optional thin outer rim indicators mark parents with children (including branches continuing past the generation limit), and repeated descendants from intermarried lines are highlighted and deduplicated without expanding their subtrees twice.\n- **Summary and exports:** Optional total unique descendant count in the center circle, plus standalone export to **SVG**, **PNG**, and printable HTML.",
+  "changelog": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-29",
+      "changes": [
+        "Add a standalone descendant fan chart inspired by Gramps, displaying up to 20 generations of descendants radiating from the root person with subtree-weighted arcs.",
+        "Support 90°, 180°, 270°, and 360° fan angles, configurable rotation, child continuation indicators, and center-circle unique descendant counts.",
+        "Add seven color schemes (generation gradient, family branch, sex, surname, birth year, lifespan, and monochrome) with optional pedigree-collapse duplicate highlighting and light and dark themes.",
+        "Add adaptive curved and radial labels with automatic culling for narrow slivers on large trees, hover tooltips, selection pills, and SVG, PNG, and printable HTML exports."
+      ]
+    }
+  ],
+  "releaseDate": "2026-12-29",
+  "bundleUrl": "https://pewu.github.io/descendant-fan-chart-oaks/v0.1.0/plugin.js",
+  "sha256": "6ed2637f8aea3d0603b2a692c12f966b700ea440256734905ede6c04571d6899"
+}
