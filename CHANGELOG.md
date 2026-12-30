@@ -1,8 +1,7 @@
 # Changelog
 
-## 0.1.0 - 2026-12-29
+## 1.0.0 - 2026-12-30
 
-- Add a standalone descendant fan chart inspired by Gramps, displaying up to 20 generations of descendants radiating from the root person with subtree-weighted arcs.
-- Support 90°, 180°, 270°, and 360° fan angles, configurable rotation, child continuation indicators, and center-circle unique descendant counts.
-- Add seven color schemes (generation gradient, family branch, sex, surname, birth year, lifespan, and monochrome) with optional pedigree-collapse duplicate highlighting and light and dark themes.
-- Add adaptive curved and radial labels with automatic culling for narrow slivers on large trees, hover tooltips, selection pills, and SVG, PNG, and printable HTML exports.
+- Initial stable release of the Gramps-inspired descendant fan chart, supporting 2 to 20 generations with subtree-weighted arcs, 90° to 360° fan angles, rotation, child continuation indicators, and center-circle unique descendant counts.
+- Add full 15-locale localization across UI labels, settings, and plugin descriptions.
+- Provide seven light- and dark-theme color schemes with pedigree-collapse duplicate highlighting, hover tooltips for narrow wedges, and SVG, PNG, and printable HTML exports.
